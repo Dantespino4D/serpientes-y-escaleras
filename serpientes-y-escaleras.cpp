@@ -55,7 +55,7 @@ int main()
 	    					{0,0},
 						{0,0},
 						{0,0}};
-	int dados, njugadores, ganar = 0, x, y, temp, error;
+	int dados, njugadores, ganar = 0, x, y, x2, y2, emp, error;
 	char b, c, ram = '+', ram2 = '+', ram3 = '+', ram4 = '+';
 
 	srand(time(NULL));
@@ -64,7 +64,7 @@ int main()
 	{
 		for(int j = 0; j < COLUM; j++)
 		{
-			tableroO[i][j] = tablerov[i][j]:
+			tableroO[i][j] = tablerov[i][j];
 		}
 	}
 
@@ -96,27 +96,9 @@ int main()
 	{	
 		for(int a = 0; a < njugadores; a++)
 		{
-			
+			x2 = cordjugadores[a][1];
+			y2 = cordjugadores[a][0];
 			cout << "turno del jugador: " << a + 1 << endl << endl;
-
-			if(c != '#' && c != '$' && c != '%' && c != '&')
-			{
-				switch(a)
-				{
-					case 0:	
-						tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = ram;
-						break;
-					case 1:	
-						tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = ram2;
-						break;
-					case 2:
-						tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = ram3;
-						break;
-					case 3:
-						tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = ram4;
-						break;
-				}
-			}
 			
 			cout << endl << "tira los dados ingresando cualquier cosa" << endl;
 			cin >> b;
@@ -174,26 +156,8 @@ int main()
 					cordjugadores[a][1] = cordjugadores[a][1] + tablero[cordjugadores[a][0]][cordjugadores[a][1]];
 				}
 			}
-			switch(a)
-			{
-				case 0:
-					ram = tablerov[cordjugadores[a][0]][cordjugadores[a][1]];
-					c = ram;
-					break;
-				case 1:
-					ram2 = tablerov[cordjugadores[a][0]][cordjugadores[a][1]];
-					c = ram2;
-					break;
-				case 2:
-					ram3 = tablerov[cordjugadores[a][0]][cordjugadores[a][1]];
-					c = ram3;
-					break;
-				case 3:
-					ram4 = tablerov[cordjugadores[a][0]][cordjugadores[a][1]];
-					c = ram4;
-					break;
-			}
-
+			
+			tablerov[y2][x2] = tableroO[y2][x2];
 
 			tablerof(tablerov);	
 			if(cordjugadores[a][0] > 9)
