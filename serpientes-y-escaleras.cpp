@@ -1,4 +1,5 @@
 #include <iostream>
+#include <iomanip>
 #include <ctime>
 #include <cstdlib>
 
@@ -18,7 +19,18 @@ void tablerof(char tablerov[FILA][COLUM])
 		{
 			for(int j = 0; j < COLUM; j++)
 			{
-				cout << tablerov[i][j] << "  ";
+				if(tablerov[i][j] == '#')
+				{
+					cout << setw(4) << "*#*";
+				}
+				else if(tablerov[i][j] == '$')
+				{
+					cout << setw(4) << "*$*";
+				}
+				else
+				{
+				cout << setw(4) << tablerov[i][j];
+				}
 			}
 			cout << endl;
 		}
