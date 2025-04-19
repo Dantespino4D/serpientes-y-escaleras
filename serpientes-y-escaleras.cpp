@@ -2,16 +2,30 @@
 #include <ctime>
 #include <cstdlib>
 
+#define COLUM 10
+#define FILA 10
+
 using namespace std;
 
 int fdados()
 {
 	return (rand() % 6) + 1;
 }
+
+void tablerof(char tablerov[FILA][COLUM])
+{
+	for(int i = 0; i < FILA; i++)
+		{
+			for(int j = 0; j < COLUM; j++)
+			{
+				cout << tablerov[i][j] << "  ";
+			}
+			cout << endl;
+		}
+}
+
 int main()
 {
-	const int FILA = 10;
-	const int COLUM = 10;
 	const int CORD = 2;
 	const int NJUG = 4;
 	int tablero[FILA][COLUM] = {	{0,  7,  0,  0,  0,  0,  0, -4,  0,  0},//->1
@@ -35,23 +49,44 @@ int main()
 					{'k','l','j','K','k','0','0','K','0','0'},//<-8
 					{'0','0','L','m','0','0','l','0','0','0'},//->9
 					{'W','m','M','0','0','0','M','0','L','0'}};//<-10
+	char tableroO[FILA][COLUM];
 	char jugadores[NJUG] = {'#','$','%','&'};
 	int cordjugadores[NJUG][CORD] = {	{0,0},
 	    					{0,0},
 						{0,0},
 						{0,0}};
-	int dados, njugadores, ganar = 0, x, y, temp;
-	char b, ram = '+';
+	int dados, njugadores, ganar = 0, x, y, temp, error;
+	char b, c, ram = '+', ram2 = '+', ram3 = '+', ram4 = '+';
+
 	srand(time(NULL));
 
+	for(int i = 0; i < FILA; i++)
+	{
+		for(int j = 0; j < COLUM; j++)
+		{
+			tableroO[i][j] = tablerov[i][j]:
+		}
+	}
+
 	cout << "bienvenidos al juego de serpientes y escaleras" << endl;
-	cout << "ingresa la cantidad de jugadores" << endl;
-	cin >> njugadores;
+	do
+	{
+		error = 0;
+		cout << "ingresa la cantidad de jugadores de 2 a 4" << endl;
+		cin >> njugadores;
+		if(njugadores < 2 || njugadores > 4)
+		{
+			cout << "numero invalido de jugadores" << endl;
+			error = 1;
+		}
+	}
+	while(error == 1);
 	cout << "simbologia: " << endl;
 	cout << "+ = inicio" << endl;
 	cout << "W = fin" << endl;
 	cout << "mayusculas = fin e inicio de las escaleras" << endl;
 	cout << "minusculas = fin e inicio de las serpientes" << endl;
+	tablerof(tablerov);
 	for(int a = 0; a < njugadores; a++)
 	{
 		cout << jugadores[a] << " = jugador " << a + 1 << endl;
@@ -63,15 +98,25 @@ int main()
 		{
 			
 			cout << "turno del jugador: " << a + 1 << endl << endl;
-			for(int i = 0; i < FILA; i++)
+
+			if(c != '#' && c != '$' && c != '%' && c != '&')
 			{
-				for(int j = 0; j < COLUM; j++)
+				switch(a)
 				{
-					cout << tablerov[i][j] << "  ";
+					case 0:	
+						tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = ram;
+						break;
+					case 1:	
+						tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = ram2;
+						break;
+					case 2:
+						tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = ram3;
+						break;
+					case 3:
+						tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = ram4;
+						break;
 				}
-				cout << endl;
 			}
-			tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = ram;
 			
 			cout << endl << "tira los dados ingresando cualquier cosa" << endl;
 			cin >> b;
@@ -129,11 +174,28 @@ int main()
 					cordjugadores[a][1] = cordjugadores[a][1] + tablero[cordjugadores[a][0]][cordjugadores[a][1]];
 				}
 			}
-			tablero[cordjugadores[a][0]][cordjugadores[a][1]] = 50 + a;
+			switch(a)
+			{
+				case 0:
+					ram = tablerov[cordjugadores[a][0]][cordjugadores[a][1]];
+					c = ram;
+					break;
+				case 1:
+					ram2 = tablerov[cordjugadores[a][0]][cordjugadores[a][1]];
+					c = ram2;
+					break;
+				case 2:
+					ram3 = tablerov[cordjugadores[a][0]][cordjugadores[a][1]];
+					c = ram3;
+					break;
+				case 3:
+					ram4 = tablerov[cordjugadores[a][0]][cordjugadores[a][1]];
+					c = ram4;
+					break;
+			}
 
-			ram = tablerov[cordjugadores[a][0]][cordjugadores[a][1]];
-			tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = jugadores[a];
-		
+
+			tablerof(tablerov);	
 			if(cordjugadores[a][0] > 9)
 			{
 				cordjugadores[a][0] = 9;
@@ -142,6 +204,8 @@ int main()
 				a = njugadores;
 				ganar = 100;
 			}
+
+			tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = jugadores[a];
 		}
 	}
 	return 0;
