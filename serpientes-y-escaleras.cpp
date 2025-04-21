@@ -3,7 +3,7 @@
 #include <ctime>
 #include <cstdlib>
 
-//variables del programa
+//constantes del programa
 #define COLUM 10
 #define FILA 10
 #define NJUG 4
@@ -151,7 +151,7 @@ void serpientesEscaleras(int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM]
 			else
 			{
 				//determina a donde llegara el jugador despues de bajar por la serpiente
-				cordjugadores[a][0] = cordjugadores[a][0] + 1;
+				cordjugadores[a][0] = cordjugadores[a][0] - 1;
 				cordjugadores[a][1] = 19 - (x + tablero[y][x]);
 			}
 		}
@@ -163,6 +163,7 @@ void serpientesEscaleras(int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM]
 	}
 }
 
+//funcion en la que se ingresa el numero de jugadores
 int njugadoresf()
 {
 	//variables para ingresar el numero de jugadores
@@ -185,6 +186,7 @@ int njugadoresf()
 	return njugadores;
 }
 
+//funcion que muestras la simbologia
 void simbologia(int njugadores, char jugadores[NJUG], char tablerov[FILA][COLUM])
 {
 	//se explica la simbologia y se muestra el tablero
@@ -202,10 +204,16 @@ void simbologia(int njugadores, char jugadores[NJUG], char tablerov[FILA][COLUM]
 	}
 }
 
+
+//FUNCION QUE EJECUTA EL JUEGO
+
+
 void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM], char tablerov[FILA][COLUM], char tableroO[FILA][COLUM], char jugadores[NJUG])
 {
-	int b, x2, y2, dados, ganar;
-	while(ganar != 100)
+	int x2, y2, dados;
+	char b;
+	bool ganar = true;
+	while(ganar)
 	{	
 		//repite el proceso de 1 turno por cada jugador
 		for(int a = 0; a < njugadores; a++)
@@ -221,12 +229,15 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 			cin >> b;
 			dados = fdados();
 			cout << "dados: " << dados << endl;
+		
+			// logica del juego
 
 			//avanza el numero de dados
 			avanza(cordjugadores, dados, a);
 
 			//baja o sube por las serpientes y escaleras
 			serpientesEscaleras(cordjugadores, tablero, a);
+
 					
 			//reestablece la casilla en la que estaba el jugador antes de moverse
 			tablerov[y2][x2] = tableroO[y2][x2];
@@ -234,13 +245,16 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 			//muestra el tablero despues de que el jugador se haya movido
 			tablerof(tablerov);	
 
-			//detecta cuando un jugador sobrepasa la casilla final y gana(mas tarde hay que agregar que se regrese si se pasa)
-			if(cordjugadores[a][0] > 9)
+			//detecta cuando un jugador sobrepasa la casilla final y lo regresa
+			if(cordjugadores[a][0] > 9 || cordjugadores[a][1] < 0)
 			{
-				//coloca el jugador en la casilla final
 				cordjugadores[a][0] = 9;
-				cordjugadores[a][1] = 0;
+				cordjugadores[a][1] = 10 - ((x2 - dados) % 10);
+			}
 
+			//detecta cuando un jugador gane
+			if(cordjugadores[a][0] == 9 && cordjugadores[a][1] == 0)
+			{
 				//mensaje de victoria
 				cout << "el jugador numero: " << a + 1 << " ha ganado" << endl;
 
@@ -248,7 +262,7 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 				a = njugadores;
 
 				//termina el ciclo que se repite hasta que alguien gane
-				ganar = 100;
+				ganar = false;
 			}
 
 			//coloca el jugador en la casilla en la que cayo
@@ -256,6 +270,10 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 		}
 	}
 }
+
+
+//EL INT MAIN
+
 
 int main()
 {
