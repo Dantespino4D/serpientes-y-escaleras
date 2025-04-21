@@ -98,69 +98,147 @@ void serpientesEscaleras(int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM]
 	//variables de las serpientes y escaleras
 	int x, y;
 
-	//determina si la fila es impar para saber la direccion en la que avanza
-	if((cordjugadores[a][0] % 2) == 1)
-	{
-		//determina si el jugador dara una vuelta al bajar o subir una escalera
-		if((cordjugadores[a][1] - tablero[cordjugadores[a][0]][cordjugadores[a][1]]) < 0)
-		{
-			//se guarda la posicion de los jugadores despues de avanzar pero antes de bajar o subir por las escaleras
-			x = cordjugadores[a][1];
-			y = cordjugadores[a][0];
-				
-			//determina si cayo en una escalera
-			if(tablero[y][x] > 0)
-			{
-				//determina la posicion final despues de la vuelta al subir la escalera
-				cordjugadores[a][0] = cordjugadores[a][0] + 1;
-				cordjugadores[a][1] = tablero[y][x] - x - 1;
-			}
-			//determina si cayo en una serpiente
-			else
-			{	
-				//determina la posicion final despues de dar la vuelta al bajar por la serpiente
-				cordjugadores[a][0] = cordjugadores[a][0] - 1;
-				cordjugadores[a][1] = tablero[y][x] - x - 1;
+	//se establece la pocision del jugador despues de moverse y antes de usar las serpientes o escaaleras
+	x = cordjugadores[a][1];
+	y = cordjugadores[a][0];
 
-			}
-		}
-		//determina donde termina a donde llegara si no da vuelta al bajar o subir por las escaleras
-		else
-		{
-			cordjugadores[a][1] = cordjugadores[a][1] - tablero[cordjugadores[a][0]][cordjugadores[a][1]];
-		}
-	}
-	//determina el destino de los jugadores al bajar o subir una escalera en una fila par
-	else
+	//escaleras
+	
+	if(tablero[y][x] == 1)
 	{
-		//determina si el jugador dara una vuelta al bajar o subir por las serpientes y escaleras
-		if((cordjugadores[a][1] + tablero[cordjugadores[a][0]][cordjugadores[a][1]]) > 9)//modificacion a provar
-		{
-			//guarda la posicion del jugador despues de avanzar y antes de subir por las escaleras
-			x = cordjugadores[a][1];
-			y = cordjugadores[a][0];
-
-			//determina si cayo en una escalera
-			if(tablero[y][x] > 0)
-			{
-				//determina a donde llegara el jugador despues de subir por la escalera
-				cordjugadores[a][0] = cordjugadores[a][0] + 1;
-				cordjugadores[a][1] = 19 - (x + tablero[y][x]);
-			}
-			//determina si cayo en una serpiente
-			else
-			{
-				//determina a donde llegara el jugador despues de bajar por la serpiente
-				cordjugadores[a][0] = cordjugadores[a][0] - 1;
-				cordjugadores[a][1] = 19 - (x + tablero[y][x]);
-			}
-		}
-		//determina a donde llegara el juagdor si no da vuelta despues de bajar por las serpientes y escaleras
-		else
-		{
-			cordjugadores[a][1] = cordjugadores[a][1] + tablero[cordjugadores[a][0]][cordjugadores[a][1]];
-		}
+		y = 0;
+		x = 8;
 	}
+	else if(tablero[y][x] == 2)
+	{
+		y = 2;
+		x = 2;
+	}
+	else if(tablero[y][x] == 3)
+	{
+		y = 2;
+		x = 0;
+	}
+	else if(tablero[y][x] == 4)
+	{
+		y = 2;
+		x = 5;
+	}
+	else if(tablero[y][x] == 5)
+	{
+		y = 2;
+		x = 9;
+	}
+	else if(tablero[y][x] == 6)
+	{
+		y = 3;
+		x = 0;
+	}
+	else if(tablero[y][x] == 7)
+	{
+		y = 4;
+		x = 3;
+	}
+	else if(tablero[y][x] == 8)
+	{
+		y = 4;
+		x = 5;
+	}
+	else if(tablero[y][x] == 9)
+	{
+		y = 5;
+		x = 2;
+	}
+	else if(tablero[y][x] == 10)
+	{
+		y = 6;
+		x = 6;
+	}
+	else if(tablero[y][x] == 11)
+	{
+		y = 7;
+		x = 3;
+	}
+	else if(tablero[y][x] == 12)
+	{
+		y = 9;
+		x = 8;
+	}
+	else if(tablero[y][x] == 13)
+	{
+		y = 9;
+		x = 2;
+	}
+
+	//serpientes
+	
+	if(tablero[y][x] == 14)
+	{
+		y = 0;
+		x = 3;
+	}
+	else if(tablero[y][x] == 15)
+	{
+		y = 1;
+		x = 9;
+	}
+	else if(tablero[y][x] == 16)
+	{
+		y = 1;
+		x = 0;
+	}
+	else if(tablero[y][x] == 17)
+	{
+		y = 3;
+		x = 7;
+	}
+	else if(tablero[y][x] == 18)
+	{
+		y = 4;
+		x = 1;
+	}
+	else if(tablero[y][x] == 19)
+	{
+		y = 4;
+		x = 0;
+	}
+	else if(tablero[y][x] == 20)
+	{
+		y = 5;
+		x = 1;
+	}
+	else if(tablero[y][x] == 21)
+	{
+		y = 6;
+		x = 2;
+	}
+	else if(tablero[y][x] == 22)
+	{
+		y = 6;
+		x = 2;
+	}
+	else if(tablero[y][x] == 23)
+	{
+		y = 6;
+		x = 4;
+	}
+	else if(tablero[y][x] == 24)
+	{
+		y = 7;
+		x = 0;
+	}
+	else if(tablero[y][x] == 25)
+	{
+		y = 7;
+		x = 1;
+	}
+	else if(tablero[y][x] == 26)
+	{
+		y = 8;
+		x = 3;
+	}
+	cordjugadores[a][0] = y;
+	cordjugadores[a][1] = x;
 }
 
 //funcion en la que se ingresa el numero de jugadores
@@ -237,14 +315,7 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 
 			//baja o sube por las serpientes y escaleras
 			serpientesEscaleras(cordjugadores, tablero, a);
-
-					
-			//reestablece la casilla en la que estaba el jugador antes de moverse
-			tablerov[y2][x2] = tableroO[y2][x2];
-
-			//muestra el tablero despues de que el jugador se haya movido
-			tablerof(tablerov);	
-
+	
 			//detecta cuando un jugador sobrepasa la casilla final y lo regresa
 			if(cordjugadores[a][0] > 9 || cordjugadores[a][1] < 0)
 			{
@@ -267,6 +338,13 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 
 			//coloca el jugador en la casilla en la que cayo
 			tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = jugadores[a];
+
+			//reestablece la casilla en la que estaba el jugador antes de moverse
+			tablerov[y2][x2] = tableroO[y2][x2];
+
+			//muestra el tablero despues de que el jugador se haya movido
+			tablerof(tablerov);	
+
 		}
 	}
 }
@@ -278,16 +356,16 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 int main()
 {
 	//matriz de la logica del juego
-	int tablero[FILA][COLUM] = {	{0,  7,  0,  0,  0,  0,  0, -4,  0,  0},//->1
-					{0,  0,  3,  0, -5,  0,  0,  0, 11,  0},//<-2
-					{0,  4,  0,  0,  5,  0,  0, -8,  0,  0},//->3
-					{0,  5,  0, -4,  0,  0,  6,  0,  0,  0},//<-4
-					{0,  0,  3,  0, -3,  0,  0,  0,  0,  8},//->5
-					{0,  0,  0,-16,  0,  0, 13,  0,  0,  0},//<-6
-					{0,-10,  0,  0,  0, -3,  0, -4,  0,  0},//->7
-					{-4, 0,-13,  0,  0,  0,  0,  4,  0,  0},//<-8
-					{0,  0,  9,  0,  0,  0, -15, 0,  0,  0},//->9
-					{100,-15,0,  0,  0,  0,  4,  0,  0,  0}};//<-10
+	int tablero[FILA][COLUM] = {	{0,  1,  0,  0,  0,  0,  0, 14,  0,  0},//->1
+					{0,  0,  3,  0, 15,  0,  0,  0,  2,  0},//<-2
+					{0,  4,  0,  0,  5,  0,  0, 16,  0,  0},//->3
+					{0,  7,  0, 17,  0,  0,  6,  0,  0,  0},//<-4
+					{0,  0,  8,  0, 18,  0,  0,  0,  0,  9},//->5
+					{0,  0,  0, 19,  0,  0, 10,  0,  0,  0},//<-6
+					{0, 20,  0,  0,  0, 21,  0, 22,  0,  0},//->7
+					{24, 0, 23,  0,  0,  0,  0, 11,  0,  0},//<-8
+					{0,  0, 12,  0,  0,  0, 25,  0,  0,  0},//->9
+					{0, 26,  0,  0,  0,  0, 13,  0,  0,  0}};//<-10
 
 	//matriz visual del juego
 	char tablerov[FILA][COLUM] = {	{'+','A','0','a','0','0','0','a','A','0'},//->1
