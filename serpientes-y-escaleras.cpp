@@ -8,6 +8,8 @@
 #define FILA 10
 #define NJUG 4
 #define CORD 2
+#define SEN 26
+
 using namespace std;
 
 //funcion que tira los dados
@@ -95,6 +97,9 @@ void avanza(int cordjugadores[NJUG][CORD], int dados, int a)
 
 void serpientesEscaleras(int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM], int a)
 {
+	//arreglo del destino de cada serpiente y escalera
+	int serEsc[SEN][CORD] = {	{0,8},{2,2},{2,0},{2,5},{2,9},{3,0},{4,3},{4,5},{5,2},{6,6},{7,3},{9,8},{9,2},
+				{0,3},{1,9},{1,0},{3,7},{4,1},{4,0},{5,1},{6,2},{6,3},{6,4},{7,0},{7,1},{8,3}};
 	//variables de las serpientes y escaleras
 	int x, y;
 
@@ -102,143 +107,12 @@ void serpientesEscaleras(int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM]
 	x = cordjugadores[a][1];
 	y = cordjugadores[a][0];
 
-	//escaleras
-	
-	if(tablero[y][x] == 1)
+	//realiza el moviniento de la serpiente o la escalera
+	if(tablero[y][x] != 0)
 	{
-		y = 0;
-		x = 8;
+		cordjugadores[a][0] = serEsc[tablero[y][x] - 1][0];
+		cordjugadores[a][1] = serEsc[tablero[y][x] - 1][1];
 	}
-	else if(tablero[y][x] == 2)
-	{
-		y = 2;
-		x = 2;
-	}
-	else if(tablero[y][x] == 3)
-	{
-		y = 2;
-		x = 0;
-	}
-	else if(tablero[y][x] == 4)
-	{
-		y = 2;
-		x = 5;
-	}
-	else if(tablero[y][x] == 5)
-	{
-		y = 2;
-		x = 9;
-	}
-	else if(tablero[y][x] == 6)
-	{
-		y = 3;
-		x = 0;
-	}
-	else if(tablero[y][x] == 7)
-	{
-		y = 4;
-		x = 3;
-	}
-	else if(tablero[y][x] == 8)
-	{
-		y = 4;
-		x = 5;
-	}
-	else if(tablero[y][x] == 9)
-	{
-		y = 5;
-		x = 2;
-	}
-	else if(tablero[y][x] == 10)
-	{
-		y = 6;
-		x = 6;
-	}
-	else if(tablero[y][x] == 11)
-	{
-		y = 7;
-		x = 3;
-	}
-	else if(tablero[y][x] == 12)
-	{
-		y = 9;
-		x = 8;
-	}
-	else if(tablero[y][x] == 13)
-	{
-		y = 9;
-		x = 2;
-	}
-
-	//serpientes
-	
-	if(tablero[y][x] == 14)
-	{
-		y = 0;
-		x = 3;
-	}
-	else if(tablero[y][x] == 15)
-	{
-		y = 1;
-		x = 9;
-	}
-	else if(tablero[y][x] == 16)
-	{
-		y = 1;
-		x = 0;
-	}
-	else if(tablero[y][x] == 17)
-	{
-		y = 3;
-		x = 7;
-	}
-	else if(tablero[y][x] == 18)
-	{
-		y = 4;
-		x = 1;
-	}
-	else if(tablero[y][x] == 19)
-	{
-		y = 4;
-		x = 0;
-	}
-	else if(tablero[y][x] == 20)
-	{
-		y = 5;
-		x = 1;
-	}
-	else if(tablero[y][x] == 21)
-	{
-		y = 6;
-		x = 2;
-	}
-	else if(tablero[y][x] == 22)
-	{
-		y = 6;
-		x = 2;
-	}
-	else if(tablero[y][x] == 23)
-	{
-		y = 6;
-		x = 4;
-	}
-	else if(tablero[y][x] == 24)
-	{
-		y = 7;
-		x = 0;
-	}
-	else if(tablero[y][x] == 25)
-	{
-		y = 7;
-		x = 1;
-	}
-	else if(tablero[y][x] == 26)
-	{
-		y = 8;
-		x = 3;
-	}
-	cordjugadores[a][0] = y;
-	cordjugadores[a][1] = x;
 }
 
 //funcion en la que se ingresa el numero de jugadores
@@ -313,15 +187,16 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 			//avanza el numero de dados
 			avanza(cordjugadores, dados, a);
 
+			//detecta cuando un jugador sobrepasa la casilla final y lo regresa
+			if(cordjugadores[a][0] > 9)
+			{
+				cordjugadores[a][0] = 9;
+				cordjugadores[a][1] = cordjugadores[a][1] + 1;
+			}
+
 			//baja o sube por las serpientes y escaleras
 			serpientesEscaleras(cordjugadores, tablero, a);
 	
-			//detecta cuando un jugador sobrepasa la casilla final y lo regresa
-			if(cordjugadores[a][0] > 9 || cordjugadores[a][1] < 0)
-			{
-				cordjugadores[a][0] = 9;
-				cordjugadores[a][1] = 10 - ((x2 - dados) % 10);
-			}
 
 			//detecta cuando un jugador gane
 			if(cordjugadores[a][0] == 9 && cordjugadores[a][1] == 0)
