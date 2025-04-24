@@ -21,37 +21,44 @@ int fdados()
 //funcion que muestra el tablero despues de cada turno
 void tablerof(char tablerov[FILA][COLUM])
 {
-	for(int i = 0; i < FILA; i++)
+	for(int i = 9; i >= 0 ; i--)
 		{
 			for(int j = 0; j < COLUM; j++)
 			{
 				//condicional que muestra la posicion del jugador 1
 				if(tablerov[i][j] == '#')
 				{
-					cout << setw(4) << "*#*";
+					cout << setw(5) << "*#*";
 				}
 				//condicional que muesta la posicion del jugador 2
 				else if(tablerov[i][j] == '$')
 				{
-					cout << setw(4) << "*$*";
+					cout << setw(5) << "*$*";
 				}
 				//condicional que muestra la posicion del jugador 3
 				else if(tablerov[i][j] == '%')
-				{
-					cout << setw(4) << "*%*";
+			 	{
+					cout << setw(5) << "*%*";
 				}
 				//condicional que muestra la pocosion del jugador 4
 				else if(tablerov[i][j] == '&')
 				{
-					cout << setw(4) << "*&*";
+					cout << setw(5) << "*&*";
 				}
 				//si no hay jugador imprime la casilla
 				else
 				{
-					cout << setw(4) << tablerov[i][j];
+					cout << setw(5) << tablerov[i][j];
 				}
 			}
-			cout << endl;
+			if((i % 2) == 1)
+			{
+				cout << " <-" << endl;
+			}
+			else
+			{
+				cout << " ->" << endl;
+			}
 		}
 }
 
@@ -60,7 +67,7 @@ void tablerof(char tablerov[FILA][COLUM])
 void avanza(int cordjugadores[NJUG][CORD], int dados, int a)
 {
 	//detecta si es fila impar para determinar la direccion en la que avanza
-		if((cordjugadores[a][0] % 2) == 1)
+	if((cordjugadores[a][0] % 2) == 1)
 	{
 		//determina si el jugador dara vuelta
 		if((cordjugadores[a][1] - dados) < 0)
@@ -87,9 +94,9 @@ void avanza(int cordjugadores[NJUG][CORD], int dados, int a)
 		}
 		//determina a donde llegara si no da vuelta
 		else
-			{
-				cordjugadores[a][1] = cordjugadores[a][1] + dados;
-			}
+		{
+			cordjugadores[a][1] = cordjugadores[a][1] + dados;
+		}
 	}
 }
 
@@ -165,6 +172,8 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 	int x2, y2, dados;
 	char b;
 	bool ganar = true;
+
+	//cliclo que repite todo hasta que alguien gane
 	while(ganar)
 	{	
 		//repite el proceso de 1 turno por cada jugador
@@ -287,5 +296,6 @@ int main()
 
 	//inicia el juego y no para hasta que alguien gane
 	juego(njugadores, cordjugadores, tablero, tablerov, tableroO, jugadores);
+
 	return 0;
 }	
