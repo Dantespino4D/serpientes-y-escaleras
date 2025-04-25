@@ -9,6 +9,7 @@
 #define NJUG 4
 #define CORD 2
 #define SEN 26
+#define TRI 3
 
 using namespace std;
 
@@ -75,12 +76,15 @@ void avanza(int cordjugadores[NJUG][CORD], int dados, int a)
 			//determina en que casilla terminara el jugador al dar vuelta
 		       	cordjugadores[a][0] = cordjugadores[a][0] + 1;
 			cordjugadores[a][1] = dados - cordjugadores[a][1] - 1;
+			cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + (cordjugadores[a][1] + 1) << endl; 
 		}
 		//determina a donde llegara si no da vuelta
 		else
 		{
 			cordjugadores[a][1] = cordjugadores[a][1] - dados;
+			cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + ((10 - cordjugadores[a][1]) % 10) << endl;
 		}
+		//menciona en que casilla cayo el jugador
 	}
 	//determina la direccon en la que avanzara si la fila es par
 	else
@@ -91,12 +95,15 @@ void avanza(int cordjugadores[NJUG][CORD], int dados, int a)
 			//determina donde quedara el jugador despues de dar vuelta
 			cordjugadores[a][0] = cordjugadores[a][0] + 1;
 			cordjugadores[a][1] = 19 - (cordjugadores[a][1] + dados);
+			cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + ((10 - cordjugadores[a][1]) % 10) << endl;
 		}
 		//determina a donde llegara si no da vuelta
 		else
 		{
 			cordjugadores[a][1] = cordjugadores[a][1] + dados;
+			cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + (cordjugadores[a][1] + 1) << endl; 
 		}
+		//menciona en que casilla cayo al avanzar
 	}
 }
 
@@ -105,7 +112,7 @@ void avanza(int cordjugadores[NJUG][CORD], int dados, int a)
 void serpientesEscaleras(int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM], int a)
 {
 	//arreglo del destino de cada serpiente y escalera
-	int serEsc[SEN][CORD] = {	{0,8},{2,2},{2,0},{2,5},{2,9},{3,0},{4,3},{4,5},{5,2},{6,6},{7,3},{9,8},{9,2},
+	int serEsc[SEN][TRI] = {	{0,8,9},{2,2,23},{2,0,20},{2,5,26},{2,9,30},{3,0,40},{4,3,44},{4,5,45},{5,2,58},{6,6,67},{7,3,77},{9,8,92},{9,2,98},
 				{0,3},{1,9},{1,0},{3,7},{4,1},{4,0},{5,1},{6,2},{6,3},{6,4},{7,0},{7,1},{8,3}};
 	//variables de las serpientes y escaleras
 	int x, y;
@@ -119,6 +126,21 @@ void serpientesEscaleras(int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM]
 	{
 		cordjugadores[a][0] = serEsc[tablero[y][x] - 1][0];
 		cordjugadores[a][1] = serEsc[tablero[y][x] - 1][1];
+
+		//muestra a donde llevo la escalera
+		if(tablero[y][x] < 14)
+		{
+			cout << "el jugador " << a + 1 << " has caido en una escalera, tu nueva posicion es: " << serEsc[tablero[y][x] - 1][2] << endl;
+		}
+		else
+		{
+
+			cout << "el jugador " << a + 1 << " has caido en una serpiente, tu nueva posicion es: " << serEsc[tablero[y][x] - 1][2] << endl;
+		}
+	}
+	else
+	{
+		cout << "no has caido en ninguna serpiente o escalera" << endl;
 	}
 }
 
@@ -188,6 +210,12 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 			
 			cout << endl << "tira los dados ingresando cualquier cosa" << endl;
 			cin >> b;
+			if(b == '0')
+			{
+				ganar = false;
+				a = njugadores;
+				cout << "juego terminado" << endl;
+			}
 			dados = fdados();
 			cout << "dados: " << dados << endl;
 		
@@ -252,16 +280,16 @@ int main()
 					{0, 26,  0,  0,  0,  0, 13,  0,  0,  0}};//<-10
 
 	//matriz visual del juego
-	char tablerov[FILA][COLUM] = {	{'+','A','0','a','0','0','0','a','A','0'},//->1
-					{'c','0','C','0','b','0','0','0','B','b'},//<-2
-					{'C','D','B','0','E','D','0','c','0','E'},//->3
-					{'F','G','0','d','0','0','F','d','0','0'},//<-4
-					{'f','e','H','G','e','H','0','0','0','I'},//->5
-					{'0','g','I','f','0','0','J','0','0','0'},//<-6
-					{'0','g','h','i','j','h','J','i','0','0'},//->7
-					{'k','l','j','K','k','0','0','K','0','0'},//<-8
-					{'0','0','L','m','0','0','l','0','0','0'},//->9
-					{'W','m','M','0','0','0','M','0','L','0'}};//<-10
+	char tablerov[FILA][COLUM] = {	{'+','A','_','a','_','_','_','a','A','_'},//->1
+					{'c','_','C','_','b','_','_','_','B','b'},//<-2
+					{'C','D','B','_','E','D','_','c','_','E'},//->3
+					{'F','G','_','d','_','_','F','d','_','_'},//<-4
+					{'f','e','H','G','e','H','_','_','_','I'},//->5
+					{'_','g','I','f','_','_','J','_','_','_'},//<-6
+					{'_','g','h','i','j','h','J','i','_','_'},//->7
+					{'k','l','j','K','k','_','_','K','_','_'},//<-8
+					{'_','_','L','m','_','_','l','_','_','_'},//->9
+					{'W','m','M','_','_','_','M','_','L','_'}};//<-10
 										   
 	//matriz que guarda el tablero original
 	char tableroO[FILA][COLUM];

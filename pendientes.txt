@@ -3,6 +3,3 @@
 3- señalar y diferenciar el inicio de el fin de cada serpiente y escalera
 4- mostrar cuando hay varios jugadores en una misma casilla
 5- que haya primero, segundo, tercero y cuarto lugar
-6- mostrar en que casilla te hubicas del 1 al 100
-7- mostrar a que casilla eres llevado por las serpientes y las escaleras del 1 al 100
-8- numerar el tablero
