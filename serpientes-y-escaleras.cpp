@@ -13,6 +13,15 @@
 
 using namespace std;
 
+//se guardan las estadisticas
+struct stats
+{
+	int mv, jmv, me, jme, ms, jms;
+	int serp[NJUG];
+	int esca[NJUG];
+	int vict[NJUG];
+};
+
 //funcion que tira los dados
 int fdados()
 {
@@ -189,15 +198,16 @@ void simbologia(int njugadores, char jugadores[NJUG], char tablerov[FILA][COLUM]
 //FUNCION QUE EJECUTA EL JUEGO
 
 
-void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM], char tablerov[FILA][COLUM], char tableroO[FILA][COLUM], char jugadores[NJUG])
+void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM], char tablerov[FILA][COLUM], char tableroO[FILA][COLUM], char jugadores[NJUG], stats &st)
 {
-	int x2, y2, dados;
+	int x2, y2, dados, juga;
 	char b;
 	bool ganar = true;
-
+	juga = 0;
 	//cliclo que repite todo hasta que alguien gane
 	while(ganar)
 	{	
+		juga++;
 		//repite el proceso de 1 turno por cada jugador
 		for(int a = 0; a < njugadores; a++)
 		{
@@ -231,6 +241,15 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 				cordjugadores[a][1] = cordjugadores[a][1] + 1;
 			}
 
+			if(tablero[cordjugadores[a][0]][cordjugadores[a][1]] > 13)
+			{
+				st.serp[a]++;
+			}
+			else if(tablero[cordjugadores[a][0]][cordjugadores[a][1]] > 0)
+			{
+				st.esca[a]++;
+			}
+
 			//baja o sube por las serpientes y escaleras
 			serpientesEscaleras(cordjugadores, tablero, a);
 	
@@ -240,6 +259,12 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 			{
 				//mensaje de victoria
 				cout << "el jugador numero: " << a + 1 << " ha ganado" << endl;
+				if(juga > st.mv)
+				{
+					st.mv = juga;
+					st.jmv = a + 1;
+				}
+				st.vict[a]++;
 
 				//termina el ciclo que repite el turno por cada jugador
 				a = njugadores;
@@ -259,6 +284,48 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 
 		}
 	}
+	for(int x = 0; x < njugadores; x++)
+	{
+		if(st.serp[x] > st.ms)
+		{
+			st.ms = st.serp[x];
+			st.jms = x * 1;
+		}
+		if(st.esca[x] > st.me)
+		{
+			st.me = st.esca[x];
+			st.jme = x + 1;
+		}
+	}
+}
+
+void estadisticas(stats st)
+{
+	cout << "las estadisticas son:" << endl;
+	cout << "victoria mas rapida: " << st.mv << " jugadas, por el jugador numero " << st.jmv << endl << endl;
+
+	cout << "estadisticas del jugador 1(#):" << endl;
+	cout << "numero de victorias: " << st.vict[0] << endl;
+	cout << "serpientes en las que cayo: " << st.serp[0] << endl;
+	cout << "escaleras en las que cayo: " << st.esca[0] << endl << endl;
+
+	cout << "estadisticas del jugador 2($):" << endl;
+	cout << "numero de victorias: " << st.vict[1] << endl; 
+	cout << "serpientes en las que cayo: " << st.serp[1] << endl;
+	cout << "escaleras en las que cayo: " << st.esca[1] << endl << endl;
+
+	cout << "estadisticas del jugador 3(%):" << endl;
+	cout << "numero de victorias: " << st.vict[2] << endl;
+	cout << "serpientes en las que cayo: " << st.serp[2] << endl;
+	cout << "escaleras en las que cayo: " << st.esca[2] << endl << endl;
+
+	cout << "estadisticas del jugador 4(&):" << endl;
+	cout << "numero de victorias: " << st.vict[3] << endl;
+	cout << "serpientes en las que cayo: " << st.serp[3] << endl;
+	cout << "escaleras en las que cayo: " << st.esca[3] << endl << endl;
+
+	cout << "jugador que cayo en mas serpientes: " << st.jms << " en " << st.ms << " serpientes" << endl;
+	cout << "jugador que cayo en mas escaleras: " << st.jme << " en " << st.me << " escaleras" << endl;
 }
 
 
@@ -290,7 +357,9 @@ int main()
 					{'k','l','j','K','k','_','_','K','_','_'},//<-8
 					{'_','_','L','m','_','_','l','_','_','_'},//->9
 					{'W','m','M','_','_','_','M','_','L','_'}};//<-10
-										   
+			
+	//estadisticas se guardan aqui
+	struct stats st = {0, 0, 0, 0, 0, 0, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 	//matriz que guarda el tablero original
 	char tableroO[FILA][COLUM];
 	//arreglo que guarda los jugadores
@@ -301,7 +370,8 @@ int main()
 						{0,0},
 						{0,0}};
 	//variables del programa
-	int njugadores;
+	bool rep = true;
+	int njugadores = 0, op;
 	
 
 	//se establece la semilla del dado
@@ -315,15 +385,62 @@ int main()
 			tableroO[i][j] = tablerov[i][j];
 		}
 	}
-
-	//se ingresa los jugadores
-	njugadores = njugadoresf();
-
-	//se muestra la simpologia junto al tablero
-	simbologia(njugadores, jugadores, tablerov);
-
-	//inicia el juego y no para hasta que alguien gane
-	juego(njugadores, cordjugadores, tablero, tablerov, tableroO, jugadores);
-
+	do
+	{
+		cout << "bienvenidos al juego de serpientes y escaleras" << endl;
+		cout << "1-instrucciones y simbologia" << endl;
+		cout << "2-elegir numero de jugadores" << endl;
+		cout << "3-jugar" << endl;
+		cout << "4-estadisticas" << endl;
+		cout << "5-salir" << endl;
+		cin >> op;
+		
+		if(cin.fail())
+		{
+			cin.clear();
+			cin.ignore();
+			op = 6;
+		}
+		switch(op)
+		{
+			case 1:
+				//se muestra la simpologia junto al tablero
+				simbologia(njugadores, jugadores, tablerov);
+				cout << endl;
+				break;
+			case 2:
+				//se ingresa los jugadores
+				njugadores = njugadoresf();
+				cout << endl;
+				break;
+			case 3:
+				if(njugadores > 1)
+				{
+					//inicia el juego y no para hasta que alguien gane
+					juego(njugadores, cordjugadores, tablero, tablerov, tableroO, jugadores, st);
+				}
+				else
+				{
+					cout << "ingresa cantidad de jugadores primero" << endl;
+				}
+				cout << endl;
+				break;
+			case 4:
+				//muestra las estadisticas
+				estadisticas(st);
+				cout << endl;
+				break;
+			case 5:
+				//sale del programa
+				cout << "saliendo del programa adios" << endl;
+				rep = false;
+				break;
+			default:
+				//mensaje de error
+				cout << "opcion incorrecta introduce una opcion entre las opciones" << endl;
+				break;
+		}
+	}
+	while(rep);
 	return 0;
 }	
