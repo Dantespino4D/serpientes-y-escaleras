@@ -1,5 +1,2 @@
-1- corregir que los jugadores se eliminen al caer en la misma casilla
-2- corregir que los jugadores se eliminen a si mismos al rebotar y volver a la misma casilla
 3- señalar y diferenciar el inicio de el fin de cada serpiente y escalera
-4- mostrar cuando hay varios jugadores en una misma casilla
 5- que haya primero, segundo, tercero y cuarto lugar

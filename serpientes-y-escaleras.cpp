@@ -29,29 +29,44 @@ int fdados()
 }
 
 //funcion que muestra el tablero despues de cada turno
-void tablerof(char tablerov[FILA][COLUM])
+void tablerof(char tablerov[FILA][COLUM], int cord[NJUG][CORD])
 {
 	for(int i = 9; i >= 0 ; i--)
 		{
 			for(int j = 0; j < COLUM; j++)
 			{
+				//detecta cuando hay 4 jugadores en 1 casilla
+				if(i == cord[0][0] && j == cord[0][1] && i == cord[1][0] && j == cord[1][1] && i == cord[2][0] && j == cord[2][1] && i == cord[3][0] && j == cord[3][1])
+				{
+					cout << setw(5) << "*4j*";
+				}
+				//detecta cuando hay 3 jugadores en 1 casilla
+				else if((i == cord[0][0] && j == cord[0][1] && i == cord[1][0] && j == cord[1][1] && i == cord[2][0] && j == cord[2][1]) || (i == cord[0][0] && j == cord[0][1] && i == cord[1][0] && j == cord[1][1] && i == cord[3][0] && j == cord[3][1]) || (i == cord[0][0] && j == cord[0][1] && i == cord[2][0] && j == cord[2][1] && i == cord[3][0] && j == cord[3][1]) || (i == cord[1][0] && j == cord[1][1] && i == cord[2][0] && j == cord[2][1] && i == cord[3][0] && j == cord[3][1]))
+				{
+					cout << setw(5) << "*3j*";
+				}
+				//detecta si hay 2 jugadores en 1 casilla
+				else if((i == cord[0][0] && j == cord[0][1] && i == cord[1][0] && j == cord[1][1]) || ( i == cord[0][0] && j == cord[0][1] && i == cord[2][0] && j == cord[2][1]) || (i == cord[0][0] && j == cord[0][1] && i == cord[3][0] && j == cord[3][1]) || (i == cord[1][0] && j == cord[1][1] && i == cord[2][0] && j == cord[2][1]) || (i == cord[1][0] && j == cord[1][1] && i == cord[3][0] && j == cord[3][1]) || (i == cord[2][0] && j == cord[2][1] && i == cord[3][0] && j == cord[3][1]))
+				{
+					cout << setw(5) << "*2j*";
+				}
 				//condicional que muestra la posicion del jugador 1
-				if(tablerov[i][j] == '#')
+				else if(i == cord[0][0] && j == cord[0][1])
 				{
 					cout << setw(5) << "*#*";
 				}
 				//condicional que muesta la posicion del jugador 2
-				else if(tablerov[i][j] == '$')
+				else if(i == cord[1][0] && j == cord[1][1])
 				{
 					cout << setw(5) << "*$*";
 				}
 				//condicional que muestra la posicion del jugador 3
-				else if(tablerov[i][j] == '%')
+				else if(i == cord[2][0] && j == cord[2][1])
 			 	{
 					cout << setw(5) << "*%*";
 				}
 				//condicional que muestra la pocosion del jugador 4
-				else if(tablerov[i][j] == '&')
+				else if(i == cord[3][0] && j == cord[3][1])
 				{
 					cout << setw(5) << "*&*";
 				}
@@ -61,6 +76,7 @@ void tablerof(char tablerov[FILA][COLUM])
 					cout << setw(5) << tablerov[i][j];
 				}
 			}
+			//señaliza la direccion en la que se avanza
 			if((i % 2) == 1)
 			{
 				cout << " <-" << endl;
@@ -85,15 +101,12 @@ void avanza(int cordjugadores[NJUG][CORD], int dados, int a)
 			//determina en que casilla terminara el jugador al dar vuelta
 		       	cordjugadores[a][0] = cordjugadores[a][0] + 1;
 			cordjugadores[a][1] = dados - cordjugadores[a][1] - 1;
-			cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + (cordjugadores[a][1] + 1) << endl; 
 		}
 		//determina a donde llegara si no da vuelta
 		else
 		{
 			cordjugadores[a][1] = cordjugadores[a][1] - dados;
-			cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + ((10 - cordjugadores[a][1]) % 10) << endl;
 		}
-		//menciona en que casilla cayo el jugador
 	}
 	//determina la direccon en la que avanzara si la fila es par
 	else
@@ -104,15 +117,12 @@ void avanza(int cordjugadores[NJUG][CORD], int dados, int a)
 			//determina donde quedara el jugador despues de dar vuelta
 			cordjugadores[a][0] = cordjugadores[a][0] + 1;
 			cordjugadores[a][1] = 19 - (cordjugadores[a][1] + dados);
-			cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + ((10 - cordjugadores[a][1]) % 10) << endl;
 		}
 		//determina a donde llegara si no da vuelta
 		else
 		{
 			cordjugadores[a][1] = cordjugadores[a][1] + dados;
-			cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + (cordjugadores[a][1] + 1) << endl; 
 		}
-		//menciona en que casilla cayo al avanzar
 	}
 }
 
@@ -121,7 +131,7 @@ void avanza(int cordjugadores[NJUG][CORD], int dados, int a)
 void serpientesEscaleras(int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM], int a)
 {
 	//arreglo del destino de cada serpiente y escalera
-	int serEsc[SEN][TRI] = {	{0,8,9},{2,2,23},{2,0,20},{2,5,26},{2,9,30},{3,0,40},{4,3,44},{4,5,45},{5,2,58},{6,6,67},{7,3,77},{9,8,92},{9,2,98},
+	int serEsc[SEN][TRI] = {	{0,8},{2,2},{2,0},{2,5},{2,9},{3,0},{4,3},{4,5},{5,2},{6,6},{7,3},{9,8},{9,2},
 				{0,3},{1,9},{1,0},{3,7},{4,1},{4,0},{5,1},{6,2},{6,3},{6,4},{7,0},{7,1},{8,3}};
 	//variables de las serpientes y escaleras
 	int x, y;
@@ -139,14 +149,35 @@ void serpientesEscaleras(int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM]
 		//muestra a donde llevo la escalera
 		if(tablero[y][x] < 14)
 		{
-			cout << "el jugador " << a + 1 << " has caido en una escalera, tu nueva posicion es: " << serEsc[tablero[y][x] - 1][2] << endl;
+			//si es fila impar
+			if(cordjugadores[a][0] % 2 == 1)
+			{
+				cout << "el jugador " << a + 1 << " ha caido en una escalera, su nueva posicion es: " << (cordjugadores[a][0] * 10) + ((10 - cordjugadores[a][1]) % 10) << endl;
+			}
+			//si es fila par
+			else
+			{
+				cout << "el jugador " << a + 1 << " ha caido en una escalera, su nueva posicion es: " << (cordjugadores[a][0] * 10) + (cordjugadores[a][1] + 1) << endl; 
+			}
+
 		}
+		//muestra a donde te llevo la serpiente
 		else
 		{
+			//si es fila impar
+			if(cordjugadores[a][0] % 2 == 1)
+			{
+				cout << "el jugador " << a + 1 << " ha caido en una serpiente, su nueva posicion es: " << (cordjugadores[a][0] * 10) + ((10 - cordjugadores[a][1])) << endl;
+			}
+			//si es fila impar
+			else
+			{
+				cout << "el jugador " << a + 1 << " ha caido en una serpiente, su nueva posicion es: " << (cordjugadores[a][0] * 10) + (cordjugadores[a][1] + 1) << endl; 
+			}
 
-			cout << "el jugador " << a + 1 << " has caido en una serpiente, tu nueva posicion es: " << serEsc[tablero[y][x] - 1][2] << endl;
 		}
 	}
+	//mensaje si no caes en nada
 	else
 	{
 		cout << "no has caido en ninguna serpiente o escalera" << endl;
@@ -160,7 +191,6 @@ int njugadoresf()
 	int error = 0, njugadores;
 
 	//ingreso de el numero de jugadores
-	cout << "bienvenidos al juego de serpientes y escaleras" << endl;
 	do
 	{
 		error = 0;
@@ -179,33 +209,41 @@ int njugadoresf()
 //funcion que muestras la simbologia
 void simbologia(int njugadores, char jugadores[NJUG], char tablerov[FILA][COLUM])
 {
+	int nulo[NJUG][CORD] = {{-1, -1},	
+				{-1, -1},
+				{-1, -1},
+				{-1, -1}};
 	//se explica la simbologia y se muestra el tablero
-	cout << "simbologia: " << endl;
+	cout << endl << "simbologia: " << endl << endl;
 	cout << "+ = inicio" << endl;
 	cout << "W = fin" << endl;
+	cout << " <- y -> = direccion en la que se avanza" << endl;
 	cout << "mayusculas = fin e inicio de las escaleras" << endl;
 	cout << "minusculas = fin e inicio de las serpientes" << endl;
-	tablerof(tablerov);
+	tablerof(tablerov, nulo);
 
 	//muestra que simbolo representa a cada jugador
 	for(int a = 0; a < njugadores; a++)
 	{
 		cout << jugadores[a] << " = jugador " << a + 1 << endl;
 	}
+	//muestra las intrucciones
+	cout << endl << "instrucciones:" << endl << endl;
+	cout << "como ganar: el primer jugador que logre atravezar todo el tablero hasta la casilla final gana" << endl;
+	cout << "como jugar: presiona 1 para tirar los dados, tu jugador avanzara automaticamente las casilla indicadas, si el jugador cae en una escalera(letra mayuscula) subira hasta el otro extremo, y si cae en una serpiente(letra minuscula) bajara hasta el otro extremo." << endl;
 }
 
 
 //FUNCION QUE EJECUTA EL JUEGO
 
 
-void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM], char tablerov[FILA][COLUM], char tableroO[FILA][COLUM], char jugadores[NJUG], stats &st)
+void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLUM], char tablerov[FILA][COLUM], const char tableroO[FILA][COLUM], char jugadores[NJUG], stats &st)
 {
-	int x2, y2, dados, juga;
-	char b;
-	bool ganar = true;
+	int x2, y2, dados, juga, b, ban = 0, ganar = 1, rep = 1;
 	juga = 0;
+	tablerof(tablerov,cordjugadores);	
 	//cliclo que repite todo hasta que alguien gane
-	while(ganar)
+	while(ganar == 1)
 	{	
 		juga++;
 		//repite el proceso de 1 turno por cada jugador
@@ -217,15 +255,43 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 
 			//se tiran los dados
 			cout << "turno del jugador: " << a + 1 << endl << endl;
-			
-			cout << endl << "tira los dados ingresando cualquier cosa" << endl;
-			cin >> b;
-			if(b == '0')
+			do
 			{
-				ganar = false;
-				a = njugadores;
-				cout << "juego terminado" << endl;
+				//verifica si el usuario tira los dados, o sale
+				cout << endl << "tira los dados ingresando 1 o 0 para salir" << endl;
+				cin >> b;
+				if(cin.fail())
+				{
+					cin.clear();
+					cin.ignore();
+					b = 2;
+				}
+				if(b == 1)
+				{
+					rep = 0;	
+				}
+				else if(b == 0)
+				{
+					ganar = 0;
+					cout << "juego terminado" << endl;
+					rep = 0;
+					ban = 1;
+				}
+				else
+				{
+					cout << "opcion invalida" << endl;
+				}
 			}
+			while(rep == 1);
+
+			//se sale del juego
+			if(ban == 1)
+			{
+				ban = 0;
+				break;
+			}
+
+			//se tiran los dados
 			dados = fdados();
 			cout << "dados: " << dados << endl;
 		
@@ -239,6 +305,16 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 			{
 				cordjugadores[a][0] = 9;
 				cordjugadores[a][1] = cordjugadores[a][1] + 1;
+			}
+
+			//muestra la casilla en la que cayo al avanzar
+			if(cordjugadores[a][0] % 2 == 1)
+			{
+				cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + ((10 - cordjugadores[a][1])) << endl;
+			}
+			else
+			{
+				cout << "el jugador " << a + 1 << " avanzo hacia la casilla " << (cordjugadores[a][0] * 10) + (cordjugadores[a][1] + 1) << endl; 
 			}
 
 			if(tablero[cordjugadores[a][0]][cordjugadores[a][1]] > 13)
@@ -266,24 +342,22 @@ void juego(int njugadores, int cordjugadores[NJUG][CORD], int tablero[FILA][COLU
 				}
 				st.vict[a]++;
 
-				//termina el ciclo que repite el turno por cada jugador
-				a = njugadores;
-
 				//termina el ciclo que se repite hasta que alguien gane
-				ganar = false;
-			}
+				ganar = 0;
 
-			//coloca el jugador en la casilla en la que cayo
-			tablerov[cordjugadores[a][0]][cordjugadores[a][1]] = jugadores[a];
+				//termina el juego instantaneamente
+				break;
+			}
 
 			//reestablece la casilla en la que estaba el jugador antes de moverse
 			tablerov[y2][x2] = tableroO[y2][x2];
 
 			//muestra el tablero despues de que el jugador se haya movido
-			tablerof(tablerov);	
+			tablerof(tablerov,cordjugadores);	
 
 		}
 	}
+	//guarda estadisticas del jugador que cayo en mas serpientes y el que cayo en mas escaleras
 	for(int x = 0; x < njugadores; x++)
 	{
 		if(st.serp[x] > st.ms)
@@ -347,7 +421,7 @@ int main()
 					{0, 26,  0,  0,  0,  0, 13,  0,  0,  0}};//<-10
 
 	//matriz visual del juego
-	char tablerov[FILA][COLUM] = {	{'+','A','_','a','_','_','_','a','A','_'},//->1
+	const char tableroO[FILA][COLUM] = {	{'+','A','_','a','_','_','_','a','A','_'},//->1
 					{'c','_','C','_','b','_','_','_','B','b'},//<-2
 					{'C','D','B','_','E','D','_','c','_','E'},//->3
 					{'F','G','_','d','_','_','F','d','_','_'},//<-4
@@ -361,17 +435,16 @@ int main()
 	//estadisticas se guardan aqui
 	struct stats st = {0, 0, 0, 0, 0, 0, {0, 0, 0, 0}, {0, 0, 0, 0}, {0, 0, 0, 0}};
 	//matriz que guarda el tablero original
-	char tableroO[FILA][COLUM];
+	char tablerov[FILA][COLUM];
 	//arreglo que guarda los jugadores
 	char jugadores[NJUG] = {'#','$','%','&'};
 	//arreglo que guarde las coordenadas de cada jugador
-	int cordjugadores[NJUG][CORD] = {	{0,0},
-	    					{0,0},
-						{0,0},
-						{0,0}};
+	int cordjugadores[NJUG][CORD] = {	{-1,-1},
+	    					{-1,-1},
+						{-1,-1},
+						{-1,-1}};
 	//variables del programa
-	bool rep = true;
-	int njugadores = 0, op;
+	int njugadores = 0, op, rep = 1;
 	
 
 	//se establece la semilla del dado
@@ -382,7 +455,7 @@ int main()
 	{
 		for(int j = 0; j < COLUM; j++)
 		{
-			tableroO[i][j] = tablerov[i][j];
+			tablerov[i][j] = tableroO[i][j];
 		}
 	}
 	do
@@ -416,8 +489,23 @@ int main()
 			case 3:
 				if(njugadores > 1)
 				{
+					for(int x = 0; x < njugadores; x++)
+					{
+						for(int y = 0; y < CORD; y++)
+						{
+							cordjugadores[x][y] = 0;
+						}
+					}
+
 					//inicia el juego y no para hasta que alguien gane
 					juego(njugadores, cordjugadores, tablero, tablerov, tableroO, jugadores, st);
+					for(int y = 0; y < NJUG; y++)
+					{
+						for(int x = 0; x < CORD; x++)
+						{
+							cordjugadores[y][x] = -1;
+						}
+					}
 				}
 				else
 				{
@@ -433,7 +521,7 @@ int main()
 			case 5:
 				//sale del programa
 				cout << "saliendo del programa adios" << endl;
-				rep = false;
+				rep = 0;
 				break;
 			default:
 				//mensaje de error
@@ -441,6 +529,6 @@ int main()
 				break;
 		}
 	}
-	while(rep);
+	while(rep == 1);
 	return 0;
 }	
